@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+# READTHIS folder containing important markdowns
+READTHIS/
+
 # Distribution / packaging
 .Python
 build/
