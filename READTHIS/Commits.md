@@ -1,0 +1,2 @@
+checkforanyleakeddetailsthatshouldntbevisibleongithubandifanyexistaddthemintothegitignore
+Alwayscommittomainbranchwithadescriptivemessage
