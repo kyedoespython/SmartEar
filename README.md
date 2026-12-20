@@ -5,29 +5,27 @@ An audio capturing to summarisation pipeline made simple with flask
 ## Application Architecture
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {}}}%%
 flowchart TD
-    subgraph "SmartEar Application"
-        direction TB
-        A[Flask API Server] --> B[Initialisation Class]
-        A --> C[AudioProcessing Class]
-        A --> D[AI Client (Groq)]
-        
-        subgraph "Audio Capture"
-            B --> E[csp.start_capture()]
-            E --> F[System Audio Input]
-        end
-        
-        G[AudioProcessing.start()] --> H[Process Audio Data]
-        H --> I[Summarisation]
-        
-        D --> J[Groq API]
-        D --> K[Ollama Local Model]
-        
-        style A fill:#f9f,stroke:#333,stroke-width:2px
-        style B fill:#bbf,stroke:#333,stroke-width:1px
-        style C fill:#bbf,stroke:#333,stroke-width:1px
-        style D fill:#bfb,stroke:#333,stroke-width:1px
+    A[Flask API Server] --> B[Initialisation Class]
+    A --> C[AudioProcessing Class]
+    A --> D[AI Client (Groq)]
+    
+    subgraph "Audio Capture"
+        B --> E[csp.start_capture()]
+        E --> F[System Audio Input]
     end
+    
+    G[AudioProcessing.start()] --> H[Process Audio Data]
+    H --> I[Summarisation]
+    
+    D --> J[Groq API]
+    D --> K[Ollama Local Model]
+    
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style B fill:#bbf,stroke:#333,stroke-width:1px
+    style C fill:#bbf,stroke:#333,stroke-width:1px
+    style D fill:#bfb,stroke:#333,stroke-width:1px
 ```
 
 **Components:**
